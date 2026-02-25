@@ -8,5 +8,5 @@ Steps:
 3. To match topics: normalize the free-text topic to snake_case (lowercase, spaces to underscores) and search for matches in the relevant skill category
 4. Flag any lesson where a topic appears before its prerequisite has been taught to that class
 5. Also check cross-skill dependencies — e.g. is vocabulary pre-taught before reading lessons?
-6. For each violation, suggest where the prerequisite lesson should be inserted
-7. Display results with 🔴 severity markers
+6. For each issue, suggest where the prerequisite lesson could be inserted — frame as a question ("Intentional? If not, here's what you could do.")
+7. Display results with 🔴 markers for things worth checking

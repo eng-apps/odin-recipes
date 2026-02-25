@@ -932,7 +932,7 @@ function buildFindingsSection(findings) {
   if (grouped.critical.length > 0) {
     html += `
       <div class="findings-group">
-        <div class="findings-group-title critical-title">\u{1F534} Critical Issues (${grouped.critical.length})</div>
+        <div class="findings-group-title critical-title">\u{1F534} Worth Checking (${grouped.critical.length})</div>
         ${grouped.critical.map(buildFindingCard).join('')}
       </div>
     `;

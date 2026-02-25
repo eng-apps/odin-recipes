@@ -225,7 +225,7 @@ function buildClassSection(className, classData) {
   };
 
   if (grouped.critical.length > 0) {
-    lines.push(`##### ${SEVERITY.critical.icon} Critical Issues`);
+    lines.push(`##### ${SEVERITY.critical.icon} Worth Checking`);
     lines.push('');
     for (const f of grouped.critical) {
       lines.push(buildFinding(f));
