@@ -1,0 +1,7 @@
+node_modules/
+.token.json
+credentials.json
+data/calendar-events.json
+data/parsed-schedule.json
+data/analysis-results.json
+.env.local

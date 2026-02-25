@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read data/*",
+      "Read config/*",
+      "Write data/analysis-results.json",
+      "Write reports/*",
+      "Bash(node scripts/*)"
+    ]
+  }
+}

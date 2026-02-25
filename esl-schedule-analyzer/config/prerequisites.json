@@ -1,0 +1,278 @@
+{
+  "grammar": {
+    "present_continuous": {
+      "requires": ["simple_present"],
+      "form_level": "F1"
+    },
+    "simple_past": {
+      "requires": ["simple_present"],
+      "form_level": "F1"
+    },
+    "past_continuous": {
+      "requires": ["simple_past", "present_continuous"],
+      "form_level": "F1-F2"
+    },
+    "present_perfect": {
+      "requires": ["simple_past"],
+      "form_level": "F2-F3"
+    },
+    "past_perfect": {
+      "requires": ["present_perfect", "simple_past"],
+      "form_level": "F3-F4"
+    },
+    "present_perfect_continuous": {
+      "requires": ["present_perfect", "present_continuous"],
+      "form_level": "F3-F4"
+    },
+    "compound_sentences": {
+      "requires": ["basic_sentence_structure"],
+      "form_level": "F1-F2"
+    },
+    "complex_sentences": {
+      "requires": ["compound_sentences"],
+      "form_level": "F2-F3"
+    },
+    "passive_voice_present": {
+      "requires": ["simple_present", "simple_past"],
+      "form_level": "F3"
+    },
+    "passive_voice_past": {
+      "requires": ["passive_voice_present", "simple_past"],
+      "form_level": "F3"
+    },
+    "passive_voice_perfect": {
+      "requires": ["passive_voice_present", "present_perfect"],
+      "form_level": "F3-F4"
+    },
+    "reported_speech_statements": {
+      "requires": ["direct_speech", "simple_past"],
+      "form_level": "F3"
+    },
+    "reported_speech_questions": {
+      "requires": ["reported_speech_statements", "past_perfect"],
+      "form_level": "F3"
+    },
+    "reported_speech_commands": {
+      "requires": ["reported_speech_statements"],
+      "form_level": "F3"
+    },
+    "first_conditional": {
+      "requires": ["simple_present", "simple_future"],
+      "form_level": "F2-F3"
+    },
+    "second_conditional": {
+      "requires": ["first_conditional", "simple_past"],
+      "form_level": "F3-F4"
+    },
+    "third_conditional": {
+      "requires": ["second_conditional", "past_perfect"],
+      "form_level": "F4"
+    },
+    "defining_relative_clauses": {
+      "requires": ["relative_pronouns"],
+      "form_level": "F2-F3"
+    },
+    "non_defining_relative_clauses": {
+      "requires": ["defining_relative_clauses", "relative_pronouns"],
+      "form_level": "F3-F4"
+    },
+    "superlatives": {
+      "requires": ["comparatives"],
+      "form_level": "F1-F2"
+    },
+    "modal_verbs_advanced": {
+      "requires": ["modal_verbs_basic"],
+      "form_level": "F2-F3"
+    },
+    "modal_perfect": {
+      "requires": ["modal_verbs_advanced", "present_perfect"],
+      "form_level": "F4"
+    },
+    "gerunds_infinitives_verb_patterns": {
+      "requires": ["gerunds_infinitives_basic"],
+      "form_level": "F3"
+    },
+    "subordinating_conjunctions": {
+      "requires": ["conjunctions_basic"],
+      "form_level": "F2"
+    },
+    "connectives_essay_writing": {
+      "requires": ["subordinating_conjunctions"],
+      "form_level": "F3-F4"
+    }
+  },
+  "writing": {
+    "paragraph_structure": {
+      "requires": ["sentence_writing"],
+      "form_level": "F1-F2"
+    },
+    "multi_paragraph_essays": {
+      "requires": ["paragraph_structure"],
+      "form_level": "F2-F3"
+    },
+    "semi_formal_writing": {
+      "requires": ["informal_writing"],
+      "form_level": "F2"
+    },
+    "formal_writing_register": {
+      "requires": ["semi_formal_writing"],
+      "form_level": "F3"
+    },
+    "narrative_writing": {
+      "requires": ["descriptive_writing", "paragraph_structure"],
+      "form_level": "F2"
+    },
+    "argumentative_essay": {
+      "requires": ["paragraph_structure", "topic_sentences", "connectives_essay_writing", "formal_writing_register"],
+      "form_level": "F4"
+    },
+    "discursive_writing": {
+      "requires": ["paragraph_structure", "formal_writing_register"],
+      "form_level": "F4"
+    },
+    "summary_writing": {
+      "requires": ["note_taking"],
+      "form_level": "F3"
+    },
+    "report_writing": {
+      "requires": ["summary_writing", "note_taking", "formal_writing_register"],
+      "form_level": "F4"
+    },
+    "formal_letter": {
+      "requires": ["paragraph_structure", "formal_writing_register"],
+      "form_level": "F3"
+    },
+    "complaint_letter": {
+      "requires": ["formal_letter"],
+      "form_level": "F3-F4"
+    },
+    "personal_letter_email": {
+      "requires": ["sentence_writing"],
+      "form_level": "F1-F2"
+    },
+    "drafting": {
+      "requires": ["brainstorming_planning"],
+      "form_level": "F2"
+    },
+    "editing_proofreading": {
+      "requires": ["drafting"],
+      "form_level": "F2-F3"
+    },
+    "supporting_details": {
+      "requires": ["topic_sentences"],
+      "form_level": "F2"
+    },
+    "concluding_sentences": {
+      "requires": ["supporting_details"],
+      "form_level": "F2-F3"
+    },
+    "body_paragraphs": {
+      "requires": ["thesis_statements", "topic_sentences"],
+      "form_level": "F3-F4"
+    },
+    "essay_conclusions": {
+      "requires": ["body_paragraphs"],
+      "form_level": "F3-F4"
+    }
+  },
+  "reading": {
+    "detailed_comprehension": {
+      "requires": ["skimming_scanning"],
+      "form_level": "F1-F2"
+    },
+    "inference": {
+      "requires": ["literal_comprehension", "skimming_scanning"],
+      "form_level": "F2-F3"
+    },
+    "critical_evaluation": {
+      "requires": ["inference", "tone_register_analysis"],
+      "form_level": "F4-F5"
+    },
+    "figurative_language": {
+      "requires": ["literal_comprehension"],
+      "form_level": "F2-F3"
+    },
+    "tone_register_analysis": {
+      "requires": ["figurative_language", "literal_comprehension"],
+      "form_level": "F3-F4"
+    },
+    "reference_skills": {
+      "requires": ["vocabulary_in_context"],
+      "form_level": "F2"
+    },
+    "synthesizing_information": {
+      "requires": ["reference_skills", "detailed_comprehension"],
+      "form_level": "F3-F4"
+    }
+  },
+  "speaking": {
+    "pair_discussion": {
+      "requires": ["individual_response"],
+      "form_level": "F1-F2"
+    },
+    "group_discussion": {
+      "requires": ["pair_discussion", "individual_response"],
+      "form_level": "F3"
+    },
+    "comparing": {
+      "requires": ["describing"],
+      "form_level": "F2"
+    },
+    "evaluating": {
+      "requires": ["comparing"],
+      "form_level": "F3"
+    },
+    "persuading": {
+      "requires": ["evaluating", "comparing"],
+      "form_level": "F4"
+    },
+    "impromptu_response": {
+      "requires": ["prepared_speech"],
+      "form_level": "F3"
+    },
+    "extended_interaction": {
+      "requires": ["impromptu_response"],
+      "form_level": "F4"
+    }
+  },
+  "listening": {
+    "listening_for_detail": {
+      "requires": ["listening_for_gist"],
+      "form_level": "F1-F2"
+    },
+    "inference_from_audio": {
+      "requires": ["listening_for_detail"],
+      "form_level": "F2-F3"
+    },
+    "dialogue_comprehension": {
+      "requires": ["single_speaker_comprehension"],
+      "form_level": "F2"
+    },
+    "multi_speaker_discussion": {
+      "requires": ["dialogue_comprehension"],
+      "form_level": "F3"
+    }
+  },
+  "cross_skill": {
+    "writing_any_genre": {
+      "requires": ["reading_model_texts_of_that_genre"],
+      "note": "Students should read examples before writing in any genre"
+    },
+    "reading_new_topic": {
+      "requires": ["vocabulary_pre_teaching"],
+      "note": "Pre-teach key vocabulary before reading on unfamiliar topics"
+    },
+    "listening_new_topic": {
+      "requires": ["vocabulary_pre_teaching"],
+      "note": "Pre-teach key vocabulary before listening on unfamiliar topics"
+    },
+    "assessed_speaking": {
+      "requires": ["speaking_frames_useful_phrases"],
+      "note": "Teach functional language and discussion phrases before assessed tasks"
+    },
+    "timed_reading": {
+      "requires": ["skimming_scanning_practice"],
+      "note": "Ensure speed-reading strategies are in place before timed tasks"
+    }
+  }
+}

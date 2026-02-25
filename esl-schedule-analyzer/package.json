@@ -1,0 +1,26 @@
+{
+  "name": "esl-schedule-analyzer",
+  "version": "1.0.0",
+  "description": "ESL Teaching Schedule Analyzer — A Claude Code project for analyzing Hong Kong secondary school ESL teaching schedules via Google Calendar",
+  "main": "scripts/fetch-calendar.js",
+  "scripts": {
+    "fetch": "node scripts/fetch-calendar.js",
+    "fetch:dry": "node scripts/fetch-calendar.js --dry-run",
+    "report:html": "node scripts/generate-html-report.js",
+    "report:md": "node scripts/generate-md-report.js",
+    "report:all": "node scripts/generate-md-report.js && node scripts/generate-html-report.js"
+  },
+  "keywords": [
+    "esl",
+    "teaching",
+    "schedule",
+    "google-calendar",
+    "hong-kong",
+    "education",
+    "claude-code"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "googleapis": "^126.0.0"
+  }
+}

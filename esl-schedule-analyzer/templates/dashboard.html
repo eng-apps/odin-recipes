@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESL Schedule Analysis Dashboard</title>
+  <style>
+    /* Base template styles — the generate-html-report.js script embeds
+       actual data and extends these styles in the final output. This
+       template serves as a reference for the dashboard layout. */
+
+    :root {
+      --grammar: #4A90D9;
+      --writing: #5CB85C;
+      --reading: #F0AD4E;
+      --speaking: #9B59B6;
+      --listening: #1ABC9C;
+      --vocabulary: #F1C40F;
+      --exam: #E74C3C;
+      --critical: #E74C3C;
+      --warning: #F0AD4E;
+      --suggestion: #3498DB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .dashboard-header {
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .dashboard-header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-card .number {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .stat-card .label {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .severity-critical .number { color: var(--critical); }
+    .severity-warning .number { color: var(--warning); }
+    .severity-suggestion .number { color: var(--suggestion); }
+
+    .class-section {
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .class-header {
+      padding: 16px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8f9fa;
+      border-bottom: 1px solid #eee;
+    }
+
+    .class-header:hover { background: #eef; }
+
+    .class-body { padding: 24px; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin: 16px 0;
+    }
+
+    .timeline-day {
+      padding: 4px;
+      min-height: 40px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      position: relative;
+    }
+
+    .finding {
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      border-left: 4px solid;
+      border-radius: 0 4px 4px 0;
+      background: #f8f9fa;
+    }
+
+    .finding-critical { border-left-color: var(--critical); }
+    .finding-warning { border-left-color: var(--warning); }
+    .finding-suggestion { border-left-color: var(--suggestion); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+    }
+
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .class-header { cursor: default; }
+      .class-body { display: block !important; }
+      .no-print { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline { grid-template-columns: repeat(5, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-header">
+    <h1>ESL Schedule Analysis Dashboard</h1>
+    <p class="subtitle">Template — run <code>node scripts/generate-html-report.js</code> to generate a report with real data.</p>
+  </div>
+</body>
+</html>

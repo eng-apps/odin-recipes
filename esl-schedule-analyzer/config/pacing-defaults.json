@@ -1,0 +1,28 @@
+{
+  "grammar": {
+    "simple_tense_intro": { "min": 1, "max": 2, "typical": 1 },
+    "complex_tense": { "min": 2, "max": 3, "typical": 2 },
+    "passive_voice": { "min": 2, "max": 3, "typical": 2 },
+    "reported_speech": { "min": 2, "max": 4, "typical": 3 },
+    "conditionals_each_type": { "min": 1, "max": 3, "typical": 2 },
+    "relative_clauses": { "min": 2, "max": 3, "typical": 2 }
+  },
+  "writing": {
+    "short_writing": { "min": 2, "max": 3, "typical": 2, "examples": ["letter", "email", "postcard"] },
+    "extended_writing": { "min": 3, "max": 5, "typical": 4, "examples": ["essay", "report", "article"] },
+    "process_writing_cycle": { "min": 4, "max": 6, "typical": 5 }
+  },
+  "reading": {
+    "single_text_comprehension": { "min": 1, "max": 2, "typical": 1 },
+    "comparative_reading": { "min": 2, "max": 3, "typical": 2 }
+  },
+  "speaking": {
+    "individual_pair_task": { "min": 1, "max": 1, "typical": 1 },
+    "group_discussion_with_prep": { "min": 1, "max": 2, "typical": 2 },
+    "assessed_speaking": { "min": 2, "max": 3, "typical": 2 }
+  },
+  "skill_gap_threshold_weeks": 3,
+  "topic_continuity_gap_days": 5,
+  "exam_no_new_content_lessons": 3,
+  "exam_revision_window_weeks": 2
+}

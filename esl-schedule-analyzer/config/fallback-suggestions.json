@@ -1,0 +1,11 @@
+{
+  "before_grammar": "Review {prerequisite_topic} notes and complete practice exercises on {topic} forms.",
+  "before_writing": "Read 2 example texts of {genre} and note key features (structure, language, tone).",
+  "before_reading": "Pre-learn vocabulary list for {topic/unit}. Look up meanings and practise pronunciation.",
+  "before_listening": "Review vocabulary related to {topic} and practise prediction strategies.",
+  "before_speaking": "Prepare ideas and key phrases for {topic}. Practise saying opinions aloud.",
+  "after_any_lesson": "Review today's lesson notes on {topic} and complete any assigned homework.",
+  "long_gap_holiday": "Complete revision worksheet covering {topics_taught_so_far_this_term}.",
+  "weekend_routine": "Spend 15 minutes reviewing this week's vocabulary and grammar notes.",
+  "before_exam": "Complete the practice paper for {exam_name}. Focus on {weak_areas}."
+}
