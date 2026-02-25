@@ -5,7 +5,7 @@ Argument: $ARGUMENTS — e.g. "3A" or "all"
 This is the most valuable command — it goes beyond error detection.
 
 Steps:
-1. Read `data/parsed-schedule.json`
+1. Read `data/parsed-schedule.json` (or fall back to `data/sample-schedule.json` if it doesn't exist)
 2. For the specified class(es), look for:
    - Topics that SHOULD be taught before upcoming lessons but aren't on the schedule
      (e.g. "You have Reported Speech on March 15 but no Direct Speech lesson before it")

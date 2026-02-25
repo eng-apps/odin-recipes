@@ -87,6 +87,13 @@ async function authorize() {
   if (fs.existsSync(TOKEN_PATH)) {
     const token = JSON.parse(fs.readFileSync(TOKEN_PATH, 'utf8'));
     oAuth2Client.setCredentials(token);
+
+    // Set up automatic token refresh — save new tokens when refreshed
+    oAuth2Client.on('tokens', (newTokens) => {
+      const updated = { ...token, ...newTokens };
+      fs.writeFileSync(TOKEN_PATH, JSON.stringify(updated, null, 2));
+    });
+
     return oAuth2Client;
   }
 
@@ -134,8 +141,9 @@ async function fetchEvents(auth, options) {
     ? { from: options.from, to: options.to }
     : getTermDates();
 
-  const timeMin = new Date(`${from}T00:00:00Z`).toISOString();
-  const timeMax = new Date(`${to}T23:59:59Z`).toISOString();
+  // Use HK timezone (UTC+8) for date boundaries to avoid off-by-one errors
+  const timeMin = new Date(`${from}T00:00:00+08:00`).toISOString();
+  const timeMax = new Date(`${to}T23:59:59+08:00`).toISOString();
 
   console.log(`📅 Fetching events from ${from} to ${to}...`);
 
@@ -202,14 +210,50 @@ function parseEvent(event) {
   }
 
   // Parse title: expected format "[Class] - [Skill]"
-  // Handle variations: extra spaces, different separators
-  const titleMatch = title.match(/^(\d[A-Za-z])\s*[-–—:]\s*(.+)$/);
+  // Handle real-world variations teachers actually use:
+  //   "3A - Grammar"       standard format
+  //   "F3A - Grammar"      with F/Form/S/Y prefix
+  //   "Form 3A - Grammar"  full prefix
+  //   "3A Grammar"         no separator
+  //   "3A: Grammar"        colon separator
+  //   "Grammar - 3A"       reversed order
+  //   "3AB - Grammar"      combined class (multi-letter suffix)
+  let className = null;
+  let skill = null;
 
-  if (!titleMatch) {
+  // Pattern 1: Class first — optional prefix + digit + letter(s) + separator + skill
+  //   Matches: 3A - Grammar, F3A - Grammar, Form 3A: Grammar, 3AB - Writing
+  const classFirstMatch = title.match(
+    /^(?:F(?:orm)?\s*|S\s*|Y(?:r|ear)?\s*)?(\d[A-Za-z]+)\s*[-–—:]\s*(.+)$/i
+  );
+
+  // Pattern 2: Class first, no separator — "3A Grammar" (class then space then skill)
+  const classFirstNoSep = !classFirstMatch && title.match(
+    /^(?:F(?:orm)?\s*|S\s*|Y(?:r|ear)?\s*)?(\d[A-Za-z])\s+([A-Z][a-z].*)$/
+  );
+
+  // Pattern 3: Skill first — "Grammar - 3A"
+  const skillFirstMatch = !classFirstMatch && !classFirstNoSep && title.match(
+    /^(.+?)\s*[-–—:]\s*(?:F(?:orm)?\s*|S\s*|Y(?:r|ear)?\s*)?(\d[A-Za-z]+)$/i
+  );
+
+  const titleMatch = classFirstMatch || classFirstNoSep || skillFirstMatch;
+
+  if (titleMatch) {
+    if (skillFirstMatch) {
+      className = titleMatch[2].toUpperCase();
+      skill = titleMatch[1].trim();
+    } else {
+      className = titleMatch[1].toUpperCase();
+      skill = titleMatch[2].trim();
+    }
+  }
+
+  if (!className || !skill) {
     // Check if it's an exam entry without class-skill format
     if (EXAM_KEYWORDS.test(title)) {
       // Try to extract class from exam title
-      const classMatch = title.match(/\b(\d[A-Za-z])\b/);
+      const classMatch = title.match(/\b(?:F(?:orm)?\s*)?(\d[A-Za-z]+)\b/i);
       return {
         parsed: false,
         isExam: true,
@@ -235,9 +279,6 @@ function parseEvent(event) {
       reason: 'Could not parse class/skill from title',
     };
   }
-
-  const className = titleMatch[1].toUpperCase();
-  const skill = titleMatch[2].trim();
 
   // Check if it's an exam
   const isExam = EXAM_KEYWORDS.test(title) || EXAM_KEYWORDS.test(description);
@@ -397,6 +438,16 @@ function printSummary(schedule) {
 
 // Main
 async function main() {
+  // Check that dependencies are installed
+  try {
+    require.resolve('googleapis');
+  } catch {
+    console.error('\n❌ Dependencies not installed.\n');
+    console.error('  Run this first:  npm install');
+    console.error(`  (from the ${ROOT} directory)\n`);
+    process.exit(1);
+  }
+
   const options = parseArgs();
 
   try {

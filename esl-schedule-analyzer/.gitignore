@@ -4,4 +4,7 @@ credentials.json
 data/calendar-events.json
 data/parsed-schedule.json
 data/analysis-results.json
+reports/*.md
+reports/*.html
+.env
 .env.local

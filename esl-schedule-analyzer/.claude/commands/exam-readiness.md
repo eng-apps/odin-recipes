@@ -3,7 +3,7 @@ Check exam preparation adequacy for a specific class or all classes.
 Argument: $ARGUMENTS — e.g. "3A" or "all"
 
 Steps:
-1. Read `data/parsed-schedule.json`
+1. Read `data/parsed-schedule.json` (or fall back to `data/sample-schedule.json` if it doesn't exist)
 2. Find all exam/assessment events for the specified class(es)
 3. For each exam, check:
    - Are revision/practice lessons scheduled in the 2 weeks before?

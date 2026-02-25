@@ -3,7 +3,7 @@ Analyze whether topics have appropriate lesson allocations.
 Argument: $ARGUMENTS — e.g. "3A" or "all"
 
 Steps:
-1. Read `data/parsed-schedule.json`
+1. Read `data/parsed-schedule.json` (or fall back to `data/sample-schedule.json` if it doesn't exist)
 2. Compare each topic's allocated lessons against `config/pacing-defaults.json`
 3. Flag:
    - Complex topics with too few lessons (e.g. reported speech in 1 lesson)

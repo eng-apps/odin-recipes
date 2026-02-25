@@ -3,7 +3,7 @@ Detect gaps in the teaching schedule and suggest student activities for each gap
 Argument: $ARGUMENTS — e.g. "3A" or "all"
 
 Steps:
-1. Read `data/parsed-schedule.json`
+1. Read `data/parsed-schedule.json` (or fall back to `data/sample-schedule.json` if it doesn't exist)
 2. For the specified class(es), identify:
    - Weekend/holiday gaps (no lessons)
    - Topic continuity gaps (>5 school days between related lessons)
